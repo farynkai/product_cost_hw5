@@ -1,11 +1,12 @@
 package app;
 
-public class CalcCostDelivery extends CalcCostBase {
+public class CalcCostDelivery {
 
     private static final double DELIVERY_PRICE = 7.0;
 
-    @Override
+    private final CalcCostBase calcCostBase = new CalcCostBase();
+
     public double calcCost(Product product) {
-        return super.calcCost(product) + DELIVERY_PRICE;
+        return calcCostBase.calcCost(product) + DELIVERY_PRICE;
     }
 }
