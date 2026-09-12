@@ -17,20 +17,21 @@ public class Main {
         CalcCostDelivery costDelivery = new CalcCostDelivery();
         double deliveryCost = costDelivery.calcCost(product);
 
-        String baseOutput = product + "\nCost is " +
-                Constants.CURRENCY + " " + baseCost + ".";
-        String deliveryOutput = product + "\nCost is " +
-                Constants.CURRENCY + " " + deliveryCost + ".";
+        String baseOutput = String.format(
+                "%s%nCost is %s %.2f.",
+                product, Constants.CURRENCY, baseCost
+        );
 
-        getOutput(baseOutput);
-        getOutput(deliveryOutput);
+        String deliveryOutput = String.format(
+                "%s%nCost is %s %.2f.",
+                product, Constants.CURRENCY, deliveryCost
+        );
+
+        System.out.println(baseOutput);
+        System.out.println(deliveryOutput);
     }
 
     public static String[] getData() {
         return new String[]{"abc", "5", "2.5"};
-    }
-
-    public static void getOutput(String output) {
-        System.out.println(output);
     }
 }

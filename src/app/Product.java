@@ -2,9 +2,9 @@ package app;
 
 public class Product {
 
-    String name;
-    int quota;
-    double price;
+    private final String name;
+    private final int quota;
+    private final double price;
 
     public Product(String name, int quota, double price) {
         this.name = name;
@@ -26,17 +26,10 @@ public class Product {
 
     @Override
     public String toString() {
-        return new StringBuilder("Product: ")
-                .append(name)
-                .append(", quota is ")
-                .append(quota)
-                .append(" ")
-                .append(Constants.MEASURE)
-                .append(", price is ")
-                .append(Constants.CURRENCY)
-                .append(" ")
-                .append(price)
-                .append(".")
-                .toString();
+        return "Product{" +
+                "name='" + name + '\'' +
+                ", quota=" + quota +
+                ", price=" + price +
+                '}';
     }
 }
