@@ -11,10 +11,10 @@ public class Main {
                 Double.parseDouble(data[2])
         );
 
-        CalcCostBase costBase = new CalcCostBase();
+        CostCalculator costBase = new CalcCostBase();
         double baseCost = costBase.calcCost(product);
 
-        CalcCostDelivery costDelivery = new CalcCostDelivery();
+        CostCalculator costDelivery = new CalcCostDelivery();
         double deliveryCost = costDelivery.calcCost(product);
 
         String baseOutput = String.format(
